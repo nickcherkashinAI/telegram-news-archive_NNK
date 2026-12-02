@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "source": "Telegram MTProto user API (Telethon)",
+  "reporting_date_msk": "2026-12-02",
+  "period_start_msk": "2026-12-01T07:00:00+03:00",
+  "period_end_exclusive_msk": "2026-12-02T07:00:00+03:00",
+  "generated_at_utc": "2026-12-02T06:11:00.669553+00:00",
+  "total_messages": 115,
+  "all_channels_fetched_after_window": true,
+  "channels": [
+    {
+      "channel": "bbbreaking",
+      "message_count": 115,
+      "parts": [
+        {
+          "path": "reports/daily/2026-12-02/bbbreaking-part-001.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-02/bbbreaking-part-001.json",
+          "count": 40,
+          "sha256": "265c4e8dfab04405d4979c80e82ccd4cd1d0c20d618827455e7b049fd5dad4f1"
+        },
+        {
+          "path": "reports/daily/2026-12-02/bbbreaking-part-002.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-02/bbbreaking-part-002.json",
+          "count": 40,
+          "sha256": "f2f6e4053173dcf68c25fc76f8a5fdde138af882304c6c138fa99e1b7fea1949"
+        },
+        {
+          "path": "reports/daily/2026-12-02/bbbreaking-part-003.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-02/bbbreaking-part-003.json",
+          "count": 35,
+          "sha256": "e9cce91403cfa5bfce3a4133ad77b2d202e10dd0c0df6e11e19cdfc8fa0d27e9"
+        }
+      ],
+      "last_success_utc": "2026-12-02T06:11:00.669553+00:00",
+      "post_window_collection_confirmed": true
+    }
+  ],
+  "limitations": [
+    "Cannot recover posts deleted before they were first collected",
+    "Binary photos, videos, audio and documents are not downloaded; message captions and media types are saved",
+    "Successful API fetch does not independently prove total absence of unavailable/hidden messages",
+    "Scheduled GitHub Actions runs may be delayed or skipped"
+  ]
+}
