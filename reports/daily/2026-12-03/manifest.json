@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "source": "Telegram MTProto user API (Telethon)",
+  "reporting_date_msk": "2026-12-03",
+  "period_start_msk": "2026-12-02T07:00:00+03:00",
+  "period_end_exclusive_msk": "2026-12-03T07:00:00+03:00",
+  "generated_at_utc": "2026-12-03T06:26:36.009618+00:00",
+  "total_messages": 85,
+  "all_channels_fetched_after_window": true,
+  "channels": [
+    {
+      "channel": "bbbreaking",
+      "message_count": 85,
+      "parts": [
+        {
+          "path": "reports/daily/2026-12-03/bbbreaking-part-001.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-03/bbbreaking-part-001.json",
+          "count": 40,
+          "sha256": "9f17151f60f712d529eb460a7f87f80ba74b1b0556140fa63b12eb8d3786f4f5"
+        },
+        {
+          "path": "reports/daily/2026-12-03/bbbreaking-part-002.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-03/bbbreaking-part-002.json",
+          "count": 40,
+          "sha256": "e4ac302aed2676b43974781758b28df1204eea5586cf9b2f8b322388f05d6ab2"
+        },
+        {
+          "path": "reports/daily/2026-12-03/bbbreaking-part-003.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-03/bbbreaking-part-003.json",
+          "count": 5,
+          "sha256": "ff79c13ad2b0ab3cb59b54a859898cf8278212db19468d236c5164b9484ef1c1"
+        }
+      ],
+      "last_success_utc": "2026-12-03T06:26:36.009618+00:00",
+      "post_window_collection_confirmed": true
+    }
+  ],
+  "limitations": [
+    "Cannot recover posts deleted before they were first collected",
+    "Binary photos, videos, audio and documents are not downloaded; message captions and media types are saved",
+    "Successful API fetch does not independently prove total absence of unavailable/hidden messages",
+    "Scheduled GitHub Actions runs may be delayed or skipped"
+  ]
+}
