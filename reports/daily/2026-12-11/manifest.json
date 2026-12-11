@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "source": "Telegram MTProto user API (Telethon)",
+  "reporting_date_msk": "2026-12-11",
+  "period_start_msk": "2026-12-10T07:00:00+03:00",
+  "period_end_exclusive_msk": "2026-12-11T07:00:00+03:00",
+  "generated_at_utc": "2026-12-11T05:45:14.804686+00:00",
+  "total_messages": 155,
+  "all_channels_fetched_after_window": true,
+  "channels": [
+    {
+      "channel": "bbbreaking",
+      "message_count": 155,
+      "parts": [
+        {
+          "path": "reports/daily/2026-12-11/bbbreaking-part-001.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-11/bbbreaking-part-001.json",
+          "count": 40,
+          "sha256": "f23496a670ba2d7820202777ad17f9c6cff497b5a2ada940f4c68aada9f55a12"
+        },
+        {
+          "path": "reports/daily/2026-12-11/bbbreaking-part-002.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-11/bbbreaking-part-002.json",
+          "count": 40,
+          "sha256": "6db5835b30db303ea11820aa25c90feccb39e6a00b48861705496a995cd707a1"
+        },
+        {
+          "path": "reports/daily/2026-12-11/bbbreaking-part-003.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-11/bbbreaking-part-003.json",
+          "count": 40,
+          "sha256": "9ce5c24a6022687d6ac7eb5575003b0f4b41af7b08a4ac03e9135063d0201606"
+        },
+        {
+          "path": "reports/daily/2026-12-11/bbbreaking-part-004.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-11/bbbreaking-part-004.json",
+          "count": 35,
+          "sha256": "a8ef44429c12eb00e03392639ce74588ada6c032bf9b7f566dd1371718518463"
+        }
+      ],
+      "last_success_utc": "2026-12-11T05:45:14.804686+00:00",
+      "post_window_collection_confirmed": true
+    }
+  ],
+  "limitations": [
+    "Cannot recover posts deleted before they were first collected",
+    "Binary photos, videos, audio and documents are not downloaded; message captions and media types are saved",
+    "Successful API fetch does not independently prove total absence of unavailable/hidden messages",
+    "Scheduled GitHub Actions runs may be delayed or skipped"
+  ]
+}
