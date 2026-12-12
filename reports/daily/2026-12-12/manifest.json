@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "source": "Telegram MTProto user API (Telethon)",
+  "reporting_date_msk": "2026-12-12",
+  "period_start_msk": "2026-12-11T07:00:00+03:00",
+  "period_end_exclusive_msk": "2026-12-12T07:00:00+03:00",
+  "generated_at_utc": "2026-12-12T05:33:41.750140+00:00",
+  "total_messages": 91,
+  "all_channels_fetched_after_window": true,
+  "channels": [
+    {
+      "channel": "bbbreaking",
+      "message_count": 91,
+      "parts": [
+        {
+          "path": "reports/daily/2026-12-12/bbbreaking-part-001.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-12/bbbreaking-part-001.json",
+          "count": 40,
+          "sha256": "d6423d7b664a58bbdc9562e17b1b18f56f5e0e30c9b0ae1e7cbf220d976c1535"
+        },
+        {
+          "path": "reports/daily/2026-12-12/bbbreaking-part-002.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-12/bbbreaking-part-002.json",
+          "count": 40,
+          "sha256": "f0aaf3269dc52f4e280382074f7e33c7acfa4eb7beee06829cb1461d9a7eb3c4"
+        },
+        {
+          "path": "reports/daily/2026-12-12/bbbreaking-part-003.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-12/bbbreaking-part-003.json",
+          "count": 11,
+          "sha256": "2c72c0ac4994cb57e448133f59833774f660b5d5498390a3763408668be2bbb2"
+        }
+      ],
+      "last_success_utc": "2026-12-12T05:33:41.750140+00:00",
+      "post_window_collection_confirmed": true
+    }
+  ],
+  "limitations": [
+    "Cannot recover posts deleted before they were first collected",
+    "Binary photos, videos, audio and documents are not downloaded; message captions and media types are saved",
+    "Successful API fetch does not independently prove total absence of unavailable/hidden messages",
+    "Scheduled GitHub Actions runs may be delayed or skipped"
+  ]
+}
