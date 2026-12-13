@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "source": "Telegram MTProto user API (Telethon)",
+  "reporting_date_msk": "2026-12-13",
+  "period_start_msk": "2026-12-12T07:00:00+03:00",
+  "period_end_exclusive_msk": "2026-12-13T07:00:00+03:00",
+  "generated_at_utc": "2026-12-13T06:06:56.766394+00:00",
+  "total_messages": 48,
+  "all_channels_fetched_after_window": true,
+  "channels": [
+    {
+      "channel": "bbbreaking",
+      "message_count": 48,
+      "parts": [
+        {
+          "path": "reports/daily/2026-12-13/bbbreaking-part-001.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-13/bbbreaking-part-001.json",
+          "count": 40,
+          "sha256": "eee2005d1c78fcd79f2529b1e0bdb8d94176e93d766ce097d5ef220d7ef33be9"
+        },
+        {
+          "path": "reports/daily/2026-12-13/bbbreaking-part-002.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-13/bbbreaking-part-002.json",
+          "count": 8,
+          "sha256": "c48eb617d0ee97a823c43de9588e7987e6063de6bdd05524fc4842e288c85f36"
+        }
+      ],
+      "last_success_utc": "2026-12-13T06:06:56.766394+00:00",
+      "post_window_collection_confirmed": true
+    }
+  ],
+  "limitations": [
+    "Cannot recover posts deleted before they were first collected",
+    "Binary photos, videos, audio and documents are not downloaded; message captions and media types are saved",
+    "Successful API fetch does not independently prove total absence of unavailable/hidden messages",
+    "Scheduled GitHub Actions runs may be delayed or skipped"
+  ]
+}
