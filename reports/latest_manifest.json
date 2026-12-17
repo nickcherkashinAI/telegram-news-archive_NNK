@@ -1,37 +1,37 @@
 {
   "version": 1,
   "source": "Telegram MTProto user API (Telethon)",
-  "reporting_date_msk": "2026-12-16",
-  "period_start_msk": "2026-12-15T07:00:00+03:00",
-  "period_end_exclusive_msk": "2026-12-16T07:00:00+03:00",
-  "generated_at_utc": "2026-12-16T04:48:12.425050+00:00",
-  "total_messages": 89,
+  "reporting_date_msk": "2026-12-17",
+  "period_start_msk": "2026-12-16T07:00:00+03:00",
+  "period_end_exclusive_msk": "2026-12-17T07:00:00+03:00",
+  "generated_at_utc": "2026-12-17T04:50:17.307184+00:00",
+  "total_messages": 100,
   "all_channels_fetched_after_window": true,
   "channels": [
     {
       "channel": "bbbreaking",
-      "message_count": 89,
+      "message_count": 100,
       "parts": [
         {
-          "path": "reports/daily/2026-12-16/bbbreaking-part-001.json",
-          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-16/bbbreaking-part-001.json",
+          "path": "reports/daily/2026-12-17/bbbreaking-part-001.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-17/bbbreaking-part-001.json",
           "count": 40,
-          "sha256": "565070dc60ba436c1380b25c96129e495b40a356a543b6ed5c6cb54bcd100499"
+          "sha256": "0750206506c8b5329ed6e22deb46736e388694bf74dff575a1b7bbb321d2098e"
         },
         {
-          "path": "reports/daily/2026-12-16/bbbreaking-part-002.json",
-          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-16/bbbreaking-part-002.json",
+          "path": "reports/daily/2026-12-17/bbbreaking-part-002.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-17/bbbreaking-part-002.json",
           "count": 40,
-          "sha256": "aec18f01fbf08289965c14e757de1fdb58252d4f112aea5dee88a9cfec2524c1"
+          "sha256": "0cac6620bbc415c44f07dbe05df4dcba412606c1f05b1c912f96ff131db291ca"
         },
         {
-          "path": "reports/daily/2026-12-16/bbbreaking-part-003.json",
-          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-16/bbbreaking-part-003.json",
-          "count": 9,
-          "sha256": "d36d0ebae322ada46f53020567c6d4af0e4e07bffeceb73aa1de5508f016a364"
+          "path": "reports/daily/2026-12-17/bbbreaking-part-003.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-17/bbbreaking-part-003.json",
+          "count": 20,
+          "sha256": "15fbd53c9c9843fc1888c4b646e089bf70b070898b71556fa941c04e733cb561"
         }
       ],
-      "last_success_utc": "2026-12-16T04:48:12.425050+00:00",
+      "last_success_utc": "2026-12-17T04:50:17.307184+00:00",
       "post_window_collection_confirmed": true
     }
   ],
