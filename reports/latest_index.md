@@ -1,10 +1,11 @@
-# Дайджест: 2026-12-27 (МСК)
+# Дайджест: 2026-12-28 (МСК)
 
-Период: 2026-12-26T07:00:00+03:00 — до 2026-12-27T07:00:00+03:00 (не включая конец)
-Всего сообщений: 29
+Период: 2026-12-27T07:00:00+03:00 — до 2026-12-28T07:00:00+03:00 (не включая конец)
+Всего сообщений: 50
 После окончания периода все каналы считаны: True
 
-## @bbbreaking: 29 сообщений
-- reports/daily/2026-12-27/bbbreaking-part-001.json (29 шт.) — https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-27/bbbreaking-part-001.json
+## @bbbreaking: 50 сообщений
+- reports/daily/2026-12-28/bbbreaking-part-001.json (40 шт.) — https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-28/bbbreaking-part-001.json
+- reports/daily/2026-12-28/bbbreaking-part-002.json (10 шт.) — https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2026-12-28/bbbreaking-part-002.json
 
 Обработка: прочитать ВСЕ перечисленные JSON-файлы, сверить суммы по каждому каналу. Если какой-либо файл недоступен, не заявлять о полном обзоре.
