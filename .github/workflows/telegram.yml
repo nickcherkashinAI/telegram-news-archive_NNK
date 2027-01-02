@@ -1,17 +1,14 @@
 name: Telegram MTProto archive
 on:
   workflow_dispatch:
-  # Independent dispatch via a harmless date/slot marker committed by the existing ChatGPT task.
+  # Optional manual dispatch via a harmless date/slot marker.
   push:
     branches: [main]
     paths:
       - 'dispatch/*.json'
   schedule:
-    # UTC. Early ticks cover delayed delivery. Never collect before 07:00 MSK.
-    - cron: '17,47 19-23,0-3 * * *'
-    - cron: '7,22,37,52 4 * * *'
-    - cron: '17,47 5-7 * * *'
-    - cron: '27 9,12,15,18 * * *'
+    # UTC, every 30 minutes at :07 and :37. Each run ingests incrementally.
+    - cron: '7,37 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -27,103 +24,19 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           persist-credentials: true
-      - name: Check the latest completed Moscow window
-        id: gate
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import hashlib, json, os, time
-          from datetime import datetime, timezone
-          from pathlib import Path
-          from collector import MOSCOW, report_window, normalize_channel
-
-          now = datetime.now(timezone.utc)
-          # An external marker may arrive a few minutes before 07:00 MSK.
-          # Wait only near the cutoff; preserve the normal 07:07 collection target.
-          if os.environ['GITHUB_EVENT_NAME'] == 'push':
-              local_now = now.astimezone(MOSCOW)
-              target = local_now.replace(hour=7, minute=7, second=0, microsecond=0)
-              delay = (target - local_now).total_seconds()
-              if 0 < delay <= 15 * 60:
-                  print(f'Waiting {delay:.1f}s for 07:07 MSK', flush=True)
-                  time.sleep(delay + 1)
-                  now = datetime.now(timezone.utc)
-          start, end = report_window(now)
-          day = end.astimezone(MOSCOW).date().isoformat()
-          folder = Path('reports/daily') / day
-          parse = datetime.fromisoformat
-
-          def ready():
-              manifest = json.loads((folder / 'manifest.json').read_bytes())
-              if not (manifest['reporting_date_msk'] == day
-                      and parse(manifest['period_start_msk']) == start
-                      and parse(manifest['period_end_exclusive_msk']) == end
-                      and end <= parse(manifest['generated_at_utc']) <= now
-                      and 'MTProto' in manifest['source']
-                      and manifest['all_channels_fetched_after_window'] is True):
-                  return False
-              expected = {normalize_channel(c) for c in json.loads(Path('channels.json').read_bytes())}
-              seen = set()
-              for info in manifest['channels']:
-                  channel = info['channel']
-                  expected.remove(channel)
-                  if not (info['post_window_collection_confirmed'] is True
-                          and end <= parse(info['last_success_utc']) <= now):
-                      return False
-                  before = len(seen)
-                  for i, part in enumerate(info['parts'], 1):
-                      path = folder / f'{channel}-part-{i:03d}.json'
-                      if part['path'] != str(path):
-                          return False
-                      data = path.read_bytes()
-                      body = json.loads(data)
-                      if not (hashlib.sha256(data).hexdigest() == part['sha256']
-                              and body['channel'] == channel
-                              and parse(body['period_start_utc']) == start
-                              and parse(body['period_end_exclusive_utc']) == end
-                              and len(body['messages']) == part['count']):
-                          return False
-                      for msg in body['messages']:
-                          key = (channel, msg['id'])
-                          if (key in seen or msg['channel'] != channel
-                                  or not isinstance(msg['text'], str)
-                                  or not start <= parse(msg['date_utc']) < end):
-                              return False
-                          seen.add(key)
-                  if len(seen) - before != info['message_count']:
-                      return False
-              return not expected and len(seen) == manifest['total_messages']
-
-          if os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch':
-              collect = True
-          elif now.astimezone(MOSCOW).hour < 7:
-              collect = False
-          else:
-              try:
-                  collect = not ready()
-              except (OSError, ValueError, TypeError, KeyError, AttributeError):
-                  collect = True
-          print(f'{day}: collect={collect}, checked at {now.isoformat()}')
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-              print('collect=' + str(collect).lower(), file=output)
-          PY
       - name: Set up Python
-        if: steps.gate.outputs.collect == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install free MTProto library
-        if: steps.gate.outputs.collect == 'true'
         run: python -m pip install -r requirements.txt
       - name: Collect and generate reports
-        if: steps.gate.outputs.collect == 'true'
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
         run: python collector.py
       - name: Commit public channel archives and reports (never secrets)
-        if: steps.gate.outputs.collect == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
