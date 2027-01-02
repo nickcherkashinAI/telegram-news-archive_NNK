@@ -1,6 +1,11 @@
 name: Telegram MTProto archive
 on:
   workflow_dispatch:
+  # Independent dispatch via a harmless date/slot marker committed by the existing ChatGPT task.
+  push:
+    branches: [main]
+    paths:
+      - 'dispatch/*.json'
   schedule:
     # UTC. Early ticks cover delayed delivery. Never collect before 07:00 MSK.
     - cron: '17,47 19-23,0-3 * * *'
@@ -27,12 +32,22 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import hashlib, json, os
+          import hashlib, json, os, time
           from datetime import datetime, timezone
           from pathlib import Path
           from collector import MOSCOW, report_window, normalize_channel
 
           now = datetime.now(timezone.utc)
+          # An external marker may arrive a few minutes before 07:00 MSK.
+          # Wait only near the cutoff; preserve the normal 07:07 collection target.
+          if os.environ['GITHUB_EVENT_NAME'] == 'push':
+              local_now = now.astimezone(MOSCOW)
+              target = local_now.replace(hour=7, minute=7, second=0, microsecond=0)
+              delay = (target - local_now).total_seconds()
+              if 0 < delay <= 15 * 60:
+                  print(f'Waiting {delay:.1f}s for 07:07 MSK', flush=True)
+                  time.sleep(delay + 1)
+                  now = datetime.now(timezone.utc)
           start, end = report_window(now)
           day = end.astimezone(MOSCOW).date().isoformat()
           folder = Path('reports/daily') / day
@@ -115,5 +130,7 @@ jobs:
           git add archive/ reports/ state.json
           if ! git diff --cached --quiet; then
             git commit -m "Update Telegram public-channel archive"
+            # Dispatch markers can be committed while collection is running.
+            git pull --rebase origin "$GITHUB_REF_NAME"
             git push
           fi
