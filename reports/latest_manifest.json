@@ -1,31 +1,31 @@
 {
   "version": 1,
   "source": "Telegram MTProto user API (Telethon)",
-  "reporting_date_msk": "2027-01-01",
-  "period_start_msk": "2026-12-31T07:00:00+03:00",
-  "period_end_exclusive_msk": "2027-01-01T07:00:00+03:00",
-  "generated_at_utc": "2027-01-01T07:39:50.714362+00:00",
-  "total_messages": 62,
+  "reporting_date_msk": "2027-01-02",
+  "period_start_msk": "2027-01-01T07:00:00+03:00",
+  "period_end_exclusive_msk": "2027-01-02T07:00:00+03:00",
+  "generated_at_utc": "2027-01-02T07:09:08.167295+00:00",
+  "total_messages": 43,
   "all_channels_fetched_after_window": true,
   "channels": [
     {
       "channel": "bbbreaking",
-      "message_count": 62,
+      "message_count": 43,
       "parts": [
         {
-          "path": "reports/daily/2027-01-01/bbbreaking-part-001.json",
-          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2027-01-01/bbbreaking-part-001.json",
+          "path": "reports/daily/2027-01-02/bbbreaking-part-001.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2027-01-02/bbbreaking-part-001.json",
           "count": 40,
-          "sha256": "6123f3ef34cb99d0cded42b7a567320544403edc6f7b5c8506378224aa2a8315"
+          "sha256": "cdb6023d4907c445d32fd9d2de10cf4871dd2da4b823ede4423dfd345b2fd9a3"
         },
         {
-          "path": "reports/daily/2027-01-01/bbbreaking-part-002.json",
-          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2027-01-01/bbbreaking-part-002.json",
-          "count": 22,
-          "sha256": "27e0ae978a92daf43ce967b2d4297ae80a45ec84b334b0217fe497189a245995"
+          "path": "reports/daily/2027-01-02/bbbreaking-part-002.json",
+          "url": "https://raw.githubusercontent.com/nickcherkashinAI/telegram-news-archive_NNK/main/reports/daily/2027-01-02/bbbreaking-part-002.json",
+          "count": 3,
+          "sha256": "66c9adc898f6efc8cb68851f2a74d2ca1796179deeef8d00c171bf8598b4713b"
         }
       ],
-      "last_success_utc": "2027-01-01T07:39:50.714362+00:00",
+      "last_success_utc": "2027-01-02T07:09:08.167295+00:00",
       "post_window_collection_confirmed": true
     }
   ],
